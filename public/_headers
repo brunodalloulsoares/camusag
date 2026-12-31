@@ -1,0 +1,4 @@
+# Cloudflare Pages: bloqueia a indexação enquanto o conteúdo é demonstrativo.
+# Apague este arquivo quando o site for a público.
+/*
+  X-Robots-Tag: noindex, nofollow
