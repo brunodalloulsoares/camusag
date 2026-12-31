@@ -1,36 +1,42 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Portal CAMUSAG
 
-## Getting Started
+Site institucional do Centro Acadêmico de Medicina da UNISA – Campus Guarulhos.
+Next.js 15 (App Router) + TypeScript + Tailwind CSS v4.
 
-First, run the development server:
+## Rodar
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Publicar (Cloudflare Pages, site estático)
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+`npm run build` gera a pasta `out/` com o site inteiro em arquivos estáticos.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- **Pelo painel da Cloudflare (com repositório no GitHub):** Workers & Pages → Create → Pages → conectar o repositório.
+  Comando de build: `npm run build` · Pasta de saída: `out`.
+- **Pela linha de comando:** `npx wrangler login` (uma vez) e depois `npm run deploy`.
 
-## Learn More
+Para conferir localmente o que será publicado: `npm run build && npm run preview`.
 
-To learn more about Next.js, take a look at the following resources:
+Defina `NEXT_PUBLIC_SITE_URL` no build com o endereço final do site (usado no sitemap).
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Fase atual: layout com conteúdo chumbado
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Não há banco nem painel ainda. Tudo o que aparece com o selo **Demonstrativo** é conteúdo de exemplo.
 
-## Deploy on Vercel
+| O que trocar | Onde |
+|---|---|
+| Logo oficial | `public/brand/logo.svg` (ou `.png`, `.webp`, `.jpg`) — é usada automaticamente, sem alteração |
+| Fotografias | `public/fotos/`, e apontar `capa` / `src` nos arquivos de `src/content/` |
+| Projetos, atas, documentos, demandas, diretoria, ligas, eventos, gestões | `src/content/*.ts` |
+| Dados da UNISA (com fontes e pendências "a validar") | `src/content/unisa.ts` |
+| Contatos, lema e menu | `src/lib/site.ts` |
+| Cores e tipografia | `src/app/globals.css` (bloco `@theme`) |
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Como a migração para o banco vai funcionar
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+As páginas nunca leem `src/content` diretamente: passam por `src/lib/data/index.ts`.
+Na Fase 2, o corpo dessas funções passa a consultar o Supabase e as páginas não mudam.
+Os tipos em `src/types/index.ts` já espelham as futuras tabelas.
