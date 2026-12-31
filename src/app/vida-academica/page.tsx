@@ -27,7 +27,7 @@ export default async function VidaAcademicaPage() {
           <span className="flex items-center gap-2"><OrigemTag origem="camusag" /> divulgação do Centro Acadêmico</span>
         </div>
         <DemoNotice />
-        <div className="grid gap-14 lg:grid-cols-2">
+        <div className="grid grid-cols-1 gap-14 lg:grid-cols-2">
           <div>
             <SectionHeading sobretitulo="Agenda" titulo="Calendário e eventos" />
             <ul className="-mt-6 divide-y divide-line">
@@ -49,7 +49,7 @@ export default async function VidaAcademicaPage() {
 
       <Section>
         <SectionHeading sobretitulo="Oportunidades" titulo="Monitorias, pesquisa e estágios" texto="Vagas e orientações para quem quer ir além da grade curricular." />
-        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {oportunidades.map((o) => (
             <Card key={o.id} className="flex flex-col">
               <div className="mb-3 flex flex-wrap gap-2">
@@ -66,7 +66,7 @@ export default async function VidaAcademicaPage() {
 
       <Section tom="lavanda">
         <SectionHeading sobretitulo="Links úteis" titulo="Canais oficiais da universidade" texto="Estes links levam a páginas mantidas pela UNISA, fora deste site." />
-        <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {linksUteis.map((l) => (
             <li key={l.href}>
               <a href={l.href} target="_blank" rel="noopener noreferrer" className="group flex h-full items-start justify-between gap-4 rounded-xl bg-white p-5 hover:ring-1 hover:ring-brand-300">

@@ -16,7 +16,7 @@ export default async function LigasPage() {
       />
       <Section>
         <DemoNotice>As ligas abaixo são fictícias e servem apenas para mostrar o formato. As ligas reais do campus serão cadastradas pela gestão.</DemoNotice>
-        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {ligas.map((l) => (
             <LigaCard key={l.slug} liga={l} />
           ))}

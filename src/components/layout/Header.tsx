@@ -7,7 +7,7 @@ import { MobileNav } from "./MobileNav";
 
 export function Header() {
   return (
-    <header className="sticky top-0 z-50 border-b border-line bg-white/95 backdrop-blur">
+    <header className="sticky top-0 z-50 border-b border-line bg-white">
       <a href="#conteudo" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded focus:bg-brand-800 focus:px-4 focus:py-2 focus:text-white">
         Pular para o conteúdo
       </a>
@@ -21,9 +21,9 @@ export function Header() {
           </span>
         </Container>
       </div>
-      <Container className="flex h-18 items-center justify-between gap-6 py-3">
+      <Container className="flex h-16 items-center justify-between gap-4 md:h-18">
         <Link href="/" className="flex items-center gap-3" aria-label="CAMUSAG – página inicial">
-          <Logo tamanho={56} prioridade />
+          <Logo tamanho={48} prioridade />
           <span className="whitespace-nowrap leading-tight">
             <span className="block font-serif text-xl font-semibold tracking-wide text-brand-900">CAMUSAG</span>
             <span className="hidden text-[11px] text-muted sm:block">Centro Acadêmico de Medicina</span>

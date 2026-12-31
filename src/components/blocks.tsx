@@ -11,8 +11,8 @@ export function ProjectCard({ projeto, grande = false }: { projeto: Projeto; gra
       href={`/projetos/${projeto.slug}`}
       className="group flex h-full flex-col overflow-hidden rounded-xl border border-line bg-white transition-shadow hover:shadow-lg hover:shadow-brand-950/10"
     >
-      <Photo src={projeto.capa} legenda={`Fotografia de capa – ${projeto.nome}`} proporcao={grande ? "aspect-[16/10]" : "aspect-[4/3]"} />
-      <div className="flex flex-1 flex-col p-6">
+      <Photo src={projeto.capa} legenda={`Fotografia de capa – ${projeto.nome}`} proporcao={grande ? "aspect-[16/10]" : "aspect-[16/10] sm:aspect-[4/3]"} />
+      <div className="flex flex-1 flex-col p-5 sm:p-6">
         <div className="mb-3 flex flex-wrap items-center gap-2">
           <Badge>{categorias[projeto.categoria]}</Badge>
           {projeto.demo && <DemoTag />}
@@ -85,14 +85,14 @@ export function DocumentRow({
 export function DiretoriaBlock({ diretoria }: { diretoria: Diretoria }) {
   const colunas = diretoria.integrantes.length >= 3 ? "grid-cols-3" : diretoria.integrantes.length === 2 ? "grid-cols-2" : "grid-cols-1";
   return (
-    <article id={diretoria.id} className="grid scroll-mt-28 gap-8 rounded-2xl border border-line bg-white p-6 sm:p-8 lg:grid-cols-[1fr_1.1fr] lg:items-center">
-      <div>
+    <article id={diretoria.id} className="grid scroll-mt-28 grid-cols-1 gap-6 rounded-2xl border border-line bg-white p-5 sm:gap-8 sm:p-8 lg:grid-cols-[1fr_1.1fr] lg:items-center">
+      <div className="order-2 min-w-0 lg:order-1">
         <div className="flex flex-wrap items-center gap-3">
-          <h3 className="text-3xl font-medium text-brand-900">{diretoria.nome}</h3>
+          <h3 className="text-2xl font-medium text-brand-900 sm:text-3xl">{diretoria.nome}</h3>
           {diretoria.demo && <DemoTag />}
         </div>
         {diretoria.lema && <p className="mt-2 text-xs font-semibold uppercase tracking-[0.18em] text-brand-600">{diretoria.lema}</p>}
-        <blockquote className="mt-5 border-l-2 border-brand-300 pl-4 font-serif text-lg italic leading-relaxed text-brand-800">
+        <blockquote className="mt-4 border-l-2 border-brand-300 pl-4 font-serif text-base italic sm:mt-5 sm:text-lg leading-relaxed text-brand-800">
           “{diretoria.apresentacao}”
         </blockquote>
         {diretoria.atribuicoes.length > 0 && (
@@ -106,11 +106,11 @@ export function DiretoriaBlock({ diretoria }: { diretoria: Diretoria }) {
           </ul>
         )}
       </div>
-      <ul className={`grid w-full gap-4 ${colunas} ${diretoria.integrantes.length === 1 ? "max-w-[15rem] lg:justify-self-end" : diretoria.integrantes.length === 2 ? "max-w-[31rem] lg:justify-self-end" : ""}`}>
+      <ul className={`order-1 grid w-full gap-3 sm:gap-4 lg:order-2 ${colunas} ${diretoria.integrantes.length === 1 ? "max-w-[11rem] sm:max-w-[15rem] lg:justify-self-end" : diretoria.integrantes.length === 2 ? "max-w-[31rem] lg:justify-self-end" : ""}`}>
         {diretoria.integrantes.map((p) => (
           <li key={p.nome}>
             <Photo src={p.foto} legenda={p.foto ? `Fotografia de ${p.nome}` : "Fotografia a adicionar"} proporcao="aspect-[4/5]" className="rounded-xl" />
-            <p className="mt-3 font-medium leading-snug text-brand-900">{p.nome}</p>
+            <p className="mt-2 text-sm font-medium leading-snug text-brand-900 sm:mt-3 sm:text-base">{p.nome}</p>
             <p className="text-xs text-muted">{diretoria.nome}</p>
           </li>
         ))}

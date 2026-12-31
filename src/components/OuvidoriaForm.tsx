@@ -3,7 +3,7 @@
 import { useState } from "react";
 
 const tipos = ["Sugestão", "Reclamação", "Relato de problema", "Solicitação", "Pergunta"];
-const campo = "mt-1.5 w-full rounded-lg border border-line bg-white px-4 py-3 text-sm text-ink placeholder:text-muted/70 focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-200";
+const campo = "mt-1.5 w-full rounded-lg border border-line bg-white px-4 py-3 text-base text-ink sm:text-sm placeholder:text-muted/70 focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-200";
 
 // Fase 1: o formulário é apenas visual e não envia nem armazena nada.
 // O envio real (Fase 3) grava no banco com as proteções de LGPD.
@@ -36,7 +36,7 @@ export function OuvidoriaForm() {
     >
       <fieldset>
         <legend className="text-sm font-semibold text-brand-900">Como você quer enviar?</legend>
-        <div className="mt-3 grid gap-3 sm:grid-cols-2">
+        <div className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2">
           {[
             { valor: true, titulo: "De forma anônima", texto: "Não pedimos nenhum dado pessoal." },
             { valor: false, titulo: "Com identificação", texto: "Para receber um retorno do CAMUSAG." },
@@ -54,7 +54,7 @@ export function OuvidoriaForm() {
       </fieldset>
 
       {!anonimo && (
-        <div className="grid gap-5 sm:grid-cols-2">
+        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
           <label className="block text-sm font-semibold text-brand-900">
             Nome
             <input name="nome" autoComplete="name" className={campo} />
@@ -92,7 +92,7 @@ export function OuvidoriaForm() {
         </label>
       )}
 
-      <button type="submit" className="rounded-full bg-brand-700 px-7 py-3 text-sm font-semibold text-white hover:bg-brand-800">
+      <button type="submit" className="min-h-12 w-full rounded-full bg-brand-700 px-7 py-3 text-sm font-semibold text-white hover:bg-brand-800 sm:w-auto">
         Enviar mensagem
       </button>
     </form>

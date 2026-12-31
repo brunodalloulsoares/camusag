@@ -16,7 +16,33 @@ export default async function PrestacaoPage() {
       />
       <Section tom="branco">
         <DemoNotice>Nenhum valor foi publicado ainda. A tabela abaixo mostra apenas o formato em que os relatórios serão apresentados.</DemoNotice>
-        <div className="overflow-x-auto rounded-xl border border-line">
+        {/* Celular: um cartão por período, sem rolagem lateral */}
+        <ul className="space-y-4 md:hidden">
+          {relatorios.map((r) => (
+            <li key={r.id} className="rounded-xl border border-line p-5">
+              <div className="flex flex-wrap items-center gap-2">
+                <h2 className="font-sans text-base font-semibold text-brand-900">{r.periodo}</h2>
+                {r.demo && <DemoTag />}
+              </div>
+              <dl className="mt-4 divide-y divide-line text-sm">
+                {[
+                  ["Arrecadação", r.arrecadacao],
+                  ["Despesas", r.despesas],
+                  ["Investimentos", r.investimentos],
+                ].map(([rotulo, valor]) => (
+                  <div key={rotulo as string} className="flex items-center justify-between gap-4 py-2.5">
+                    <dt className="text-muted">{rotulo}</dt>
+                    <dd className="font-medium tabular-nums text-brand-900">{formatarMoeda(valor as number | null)}</dd>
+                  </div>
+                ))}
+              </dl>
+              <p className="mt-4 text-sm text-muted">
+                {r.arquivo ? <a href={r.arquivo} className="font-semibold text-brand-700 hover:underline">Baixar PDF</a> : "PDF a publicar"}
+              </p>
+            </li>
+          ))}
+        </ul>
+        <div className="hidden overflow-x-auto rounded-xl border border-line md:block">
           <table className="w-full min-w-[640px] text-left text-sm">
             <thead className="bg-brand-50 text-xs uppercase tracking-wider text-brand-800">
               <tr>

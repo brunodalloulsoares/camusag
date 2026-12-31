@@ -24,7 +24,7 @@ export default function TransparenciaPage() {
         trilha={[{ titulo: "Transparência" }]}
       />
       <Section>
-        <ul className="grid gap-6 md:grid-cols-2">
+        <ul className="grid grid-cols-1 gap-6 md:grid-cols-2">
           {areas.map(({ icone: Icone, titulo, texto, href }) => (
             <li key={href}>
               <Link href={href} className="group flex h-full gap-5 rounded-2xl border border-line bg-white p-7 transition-shadow hover:shadow-lg hover:shadow-brand-950/10">

@@ -27,7 +27,7 @@ export default async function DemandasPage() {
             </div>
           ))}
         </dl>
-        <ul className="grid gap-5 md:grid-cols-2">
+        <ul className="grid grid-cols-1 gap-5 md:grid-cols-2">
           {demandas.map((d) => (
             <li key={d.id} className="rounded-xl border border-line bg-white p-6">
               <div className="mb-3 flex flex-wrap items-center gap-2">

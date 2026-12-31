@@ -7,8 +7,8 @@ import { Logo } from "./Logo";
 export function Footer() {
   return (
     <footer className="bg-crest text-brand-100">
-      <Container className="grid gap-12 py-16 md:grid-cols-[1.4fr_1fr_1fr_1.2fr]">
-        <div>
+      <Container className="grid grid-cols-2 gap-x-6 gap-y-10 py-12 md:grid-cols-[1.4fr_1fr_1fr_1.2fr] md:gap-12 md:py-16">
+        <div className="col-span-2 md:col-span-1">
           <div className="flex items-center gap-3">
             <Logo tamanho={72} sobreEscuro />
             <span className="font-serif text-2xl font-semibold tracking-wide text-white">CAMUSAG</span>
@@ -33,7 +33,7 @@ export function Footer() {
           <FooterLink href="/ouvidoria">Ouvidoria</FooterLink>
         </FooterCol>
 
-        <div>
+        <div className="col-span-2 md:col-span-1">
           <h2 className="mb-4 font-sans text-xs font-semibold uppercase tracking-[0.18em] text-brand-300">Contato</h2>
           <ul className="space-y-3 text-sm">
             <li className="flex gap-2.5">
@@ -71,7 +71,7 @@ function FooterCol({ titulo, children }: { titulo: string; children: React.React
   return (
     <div>
       <h2 className="mb-4 font-sans text-xs font-semibold uppercase tracking-[0.18em] text-brand-300">{titulo}</h2>
-      <ul className="space-y-2.5 text-sm">{children}</ul>
+      <ul className="space-y-1 text-sm md:space-y-2.5">{children}</ul>
     </div>
   );
 }
@@ -79,7 +79,7 @@ function FooterCol({ titulo, children }: { titulo: string; children: React.React
 function FooterLink({ href, children }: { href: string; children: React.ReactNode }) {
   return (
     <li>
-      <Link href={href} className="hover:text-white">{children}</Link>
+      <Link href={href} className="inline-flex min-h-10 items-center hover:text-white md:min-h-0">{children}</Link>
     </li>
   );
 }

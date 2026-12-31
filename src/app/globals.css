@@ -29,6 +29,18 @@
 
 html {
   scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Faixas de rolagem horizontal do celular: sem barra, alinhadas à margem */
+.rail {
+  scrollbar-width: none;
+  scroll-padding-inline: 1.25rem;
+  -webkit-overflow-scrolling: touch;
+}
+.rail::-webkit-scrollbar {
+  display: none;
 }
 
 body {

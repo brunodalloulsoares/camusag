@@ -34,19 +34,19 @@ export function MobileNav() {
         <nav
           id="menu-mobile"
           aria-label="Principal"
-          className="fixed inset-x-0 bottom-0 top-[72px] overflow-y-auto border-t border-line bg-white px-5 pb-10 pt-4"
+          className="fixed inset-x-0 top-16 bottom-[calc(4rem+env(safe-area-inset-bottom))] overflow-y-auto overscroll-contain border-t border-line bg-white px-5 pb-10 pt-2 md:top-[6.75rem] lg:bottom-0"
         >
           <ul className="divide-y divide-line">
             {menu.map((item) => (
               <li key={item.href} className="py-3">
-                <Link href={item.href} onClick={() => setAberto(false)} className="block py-1 font-serif text-xl text-brand-900">
+                <Link href={item.href} onClick={() => setAberto(false)} className="block py-2 font-serif text-xl text-brand-900">
                   {item.titulo}
                 </Link>
                 {item.filhos && (
                   <ul className="mt-1 space-y-1 pl-3">
                     {item.filhos.slice(1).map((f) => (
                       <li key={f.href}>
-                        <Link href={f.href} onClick={() => setAberto(false)} className="block py-1.5 text-sm text-muted">
+                        <Link href={f.href} onClick={() => setAberto(false)} className="block py-2.5 text-[15px] text-muted">
                           {f.titulo}
                         </Link>
                       </li>

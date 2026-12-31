@@ -1,7 +1,8 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Inter, Playfair_Display } from "next/font/google";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
+import { BottomNav } from "@/components/layout/BottomNav";
 import { site } from "@/lib/site";
 import "./globals.css";
 
@@ -19,6 +20,13 @@ export const metadata: Metadata = {
   robots: indexar ? { index: true, follow: true } : { index: false, follow: false },
 };
 
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
+  themeColor: "#1c1250",
+};
+
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="pt-BR" className={`${inter.variable} ${display.variable}`}>
@@ -26,6 +34,9 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <Header />
         <main id="conteudo">{children}</main>
         <Footer />
+        {/* Espaço para a barra inferior do celular não cobrir o fim da página */}
+        <div aria-hidden className="h-[calc(4rem+env(safe-area-inset-bottom))] bg-brand-950 lg:hidden" />
+        <BottomNav />
       </body>
     </html>
   );

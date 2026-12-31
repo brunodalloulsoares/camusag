@@ -44,7 +44,7 @@ export default async function NossaHistoriaPage() {
                 {g.demo && <DemoTag />}
               </div>
               <p className="mt-2 text-muted">Presidência: {g.presidencia}</p>
-              <div className="mt-6 grid gap-8 rounded-2xl border border-line bg-paper p-6 sm:grid-cols-2 lg:grid-cols-4">
+              <div className="mt-6 grid grid-cols-1 gap-8 rounded-2xl border border-line bg-paper p-6 sm:grid-cols-2 lg:grid-cols-4">
                 <Lista titulo="Diretoria" itens={g.diretoria} />
                 <Lista titulo="Principais realizações" itens={g.realizacoes} />
                 <Lista titulo="Projetos" itens={g.projetos} />

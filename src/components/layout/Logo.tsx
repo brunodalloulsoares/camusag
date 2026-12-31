@@ -15,7 +15,18 @@ function arquivoDaLogo() {
  * `sobreEscuro`: a logo tem fundo branco, então em áreas roxas ela é
  * apresentada dentro de uma placa branca, inteira e sem alteração.
  */
-export function Logo({ tamanho = 56, sobreEscuro = false, prioridade = false }: { tamanho?: number; sobreEscuro?: boolean; prioridade?: boolean }) {
+export function Logo({
+  tamanho = 56,
+  sobreEscuro = false,
+  prioridade = false,
+  fluido = false,
+}: {
+  tamanho?: number;
+  sobreEscuro?: boolean;
+  prioridade?: boolean;
+  /** Ocupa a largura do contêiner (até `tamanho`), em vez de um tamanho fixo. */
+  fluido?: boolean;
+}) {
   const arquivo = arquivoDaLogo();
   if (!arquivo) {
     return (
@@ -38,8 +49,8 @@ export function Logo({ tamanho = 56, sobreEscuro = false, prioridade = false }: 
       width={tamanho}
       height={tamanho}
       sizes={`${tamanho}px`}
-      className="shrink-0 object-contain"
-      style={{ width: tamanho, height: tamanho }}
+      className={fluido ? "h-auto w-full object-contain" : "shrink-0 object-contain"}
+      style={fluido ? { maxWidth: tamanho } : { width: tamanho, height: tamanho }}
       priority={prioridade}
     />
   );

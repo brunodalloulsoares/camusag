@@ -10,7 +10,7 @@ export interface PontoMapa {
   destaque?: boolean;
 }
 
-export function CampusMap({ pontos, altura = 420 }: { pontos: PontoMapa[]; altura?: number }) {
+export function CampusMap({ pontos, altura = 380 }: { pontos: PontoMapa[]; altura?: number }) {
   const ref = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -19,7 +19,7 @@ export function CampusMap({ pontos, altura = 420 }: { pontos: PontoMapa[]; altur
 
     import("leaflet").then((L) => {
       if (cancelado || !ref.current) return;
-      mapa = L.map(ref.current, { scrollWheelZoom: false });
+      mapa = L.map(ref.current, { scrollWheelZoom: false, dragging: !L.Browser.mobile });
       L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
         maxZoom: 19,
         attribution: '&copy; colaboradores do <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',

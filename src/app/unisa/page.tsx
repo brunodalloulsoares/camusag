@@ -25,7 +25,7 @@ export default function UnisaPage() {
       />
 
       <Section tom="branco">
-        <div className="grid gap-12 lg:grid-cols-[1.3fr_1fr]">
+        <div className="grid grid-cols-1 gap-12 lg:grid-cols-[1.3fr_1fr]">
           <div>
             <h2 className="mb-6 text-3xl font-medium text-brand-900">A universidade</h2>
             <Prose>
@@ -59,7 +59,7 @@ export default function UnisaPage() {
 
       <Section>
         <SectionHeading sobretitulo="Trajetória" titulo="Marcos da história institucional" />
-        <ol className="grid gap-x-10 gap-y-6 md:grid-cols-2">
+        <ol className="grid grid-cols-1 gap-x-10 gap-y-6 md:grid-cols-2">
           {marcos.map((m) => (
             <li key={m.ano} className="flex gap-5 border-t border-line pt-5">
               <span className="w-16 shrink-0 font-serif text-2xl text-brand-600">{m.ano}</span>
@@ -75,7 +75,7 @@ export default function UnisaPage() {
           titulo="Dois campi, dois cursos"
           texto="A Medicina da UNISA é oferecida em Guarulhos e em Interlagos. Cada campus tem endereço, histórico e rede de hospitais próprios."
         />
-        <div className="grid gap-6 md:grid-cols-2">
+        <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
           {[campi.guarulhos, campi.interlagos].map((c) => (
             <Link key={c.slug} href={`/unisa/${c.slug}`} className="group flex flex-col rounded-2xl bg-white p-8 transition-shadow hover:shadow-lg hover:shadow-brand-950/10">
               {c.slug === "guarulhos" && <Badge className="mb-4 self-start bg-brand-800 text-white">Onde atua o CAMUSAG</Badge>}
@@ -100,7 +100,7 @@ export default function UnisaPage() {
       </Section>
 
       <Section>
-        <div className="grid gap-14 lg:grid-cols-2">
+        <div className="grid grid-cols-1 gap-14 lg:grid-cols-2">
           <div>
             <SectionHeading sobretitulo="Unidades" titulo="Onde a UNISA está" />
             <ul className="-mt-4 divide-y divide-line">

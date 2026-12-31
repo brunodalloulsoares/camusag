@@ -22,7 +22,7 @@ export function Section({
 }) {
   const fundo = { papel: "bg-paper", branco: "bg-white", lavanda: "bg-brand-50" }[tom];
   return (
-    <section id={id} className={cx("scroll-mt-24 py-16 sm:py-20", fundo, className)}>
+    <section id={id} className={cx("scroll-mt-24 py-12 sm:py-20", fundo, className)}>
       <Container>{children}</Container>
     </section>
   );
@@ -40,11 +40,11 @@ export function SectionHeading({
   acao?: { rotulo: string; href: string };
 }) {
   return (
-    <div className="mb-10 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+    <div className="mb-7 flex flex-col gap-3 sm:mb-10 sm:flex-row sm:items-end sm:justify-between">
       <div className="max-w-2xl">
         {sobretitulo && <p className="mb-3 text-xs font-semibold uppercase tracking-[0.18em] text-brand-600">{sobretitulo}</p>}
-        <h2 className="text-3xl font-medium text-brand-900 sm:text-4xl">{titulo}</h2>
-        {texto && <p className="mt-4 text-base leading-relaxed text-muted">{texto}</p>}
+        <h2 className="text-[1.75rem] font-medium leading-tight text-brand-900 sm:text-4xl">{titulo}</h2>
+        {texto && <p className="mt-3 text-base leading-relaxed text-muted sm:mt-4">{texto}</p>}
       </div>
       {acao && <TextLink href={acao.href}>{acao.rotulo}</TextLink>}
     </div>
@@ -53,7 +53,7 @@ export function SectionHeading({
 
 export function TextLink({ href, children }: { href: string; children: React.ReactNode }) {
   return (
-    <Link href={href} className="group inline-flex shrink-0 items-center gap-1.5 text-sm font-semibold text-brand-700 hover:text-brand-900">
+    <Link href={href} className="group inline-flex min-h-11 shrink-0 items-center gap-1.5 text-sm font-semibold text-brand-700 hover:text-brand-900 sm:min-h-0">
       {children}
       <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" aria-hidden />
     </Link>
@@ -76,7 +76,7 @@ export function ButtonLink({
     "contorno-claro": "border border-white/40 text-white hover:bg-white/10",
   }[variante];
   return (
-    <Link href={href} className={cx("inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-semibold transition-colors", estilos)}>
+    <Link href={href} className={cx("inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-semibold transition-colors", estilos)}>
       {children}
     </Link>
   );
@@ -176,8 +176,8 @@ export function PageHero({
 }) {
   return (
     <div className="bg-crest text-white">
-      <Container className="py-14 sm:py-20">
-        <nav aria-label="Você está em" className="mb-6 flex flex-wrap items-center gap-1 text-xs text-brand-200">
+      <Container className="py-10 sm:py-20">
+        <nav aria-label="Você está em" className="mb-4 flex flex-wrap items-center gap-1 text-xs text-brand-200">
           <Link href="/" className="hover:text-white">Início</Link>
           {trilha.map((t) => (
             <span key={t.titulo} className="flex items-center gap-1">
@@ -186,12 +186,36 @@ export function PageHero({
             </span>
           ))}
         </nav>
-        <h1 className="max-w-3xl text-4xl font-medium leading-tight sm:text-5xl">{titulo}</h1>
-        {texto && <p className="mt-5 max-w-2xl text-lg leading-relaxed text-brand-100">{texto}</p>}
+        <h1 className="max-w-3xl text-[2rem] font-medium leading-tight sm:text-5xl">{titulo}</h1>
+        {texto && <p className="mt-4 max-w-2xl text-base leading-relaxed text-brand-100 sm:mt-5 sm:text-lg">{texto}</p>}
         {children}
       </Container>
     </div>
   );
+}
+
+/**
+ * No celular vira uma faixa com rolagem horizontal (um cartão por vez, com
+ * "encaixe"); a partir de `md` volta a ser uma grade comum.
+ */
+export function Rail({ children, colunas = 3, className }: { children: React.ReactNode; colunas?: 2 | 3 | 4; className?: string }) {
+  const grade = { 2: "md:grid-cols-2", 3: "md:grid-cols-3", 4: "md:grid-cols-2 lg:grid-cols-4" }[colunas];
+  return (
+    <ul
+      className={cx(
+        "rail -mx-5 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-3 sm:-mx-8 sm:px-8",
+        "md:mx-0 md:grid md:snap-none md:gap-6 md:overflow-visible md:px-0 md:pb-0",
+        grade,
+        className,
+      )}
+    >
+      {children}
+    </ul>
+  );
+}
+
+export function RailItem({ children }: { children: React.ReactNode }) {
+  return <li className="w-[80%] max-w-[20rem] shrink-0 snap-start md:w-auto md:max-w-none">{children}</li>;
 }
 
 export function Card({ children, className }: { children: React.ReactNode; className?: string }) {

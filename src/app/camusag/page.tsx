@@ -29,9 +29,9 @@ export default async function CamusagPage() {
       />
 
       <Section tom="branco">
-        <div className="grid gap-12 lg:grid-cols-[1.4fr_1fr]">
+        <div className="grid grid-cols-1 gap-12 lg:grid-cols-[1.4fr_1fr]">
           <div>
-            <h2 className="mb-6 text-3xl font-medium text-brand-900">O que é o Centro Acadêmico</h2>
+            <h2 className="mb-5 text-[1.75rem] font-medium leading-tight sm:mb-6 sm:text-3xl text-brand-900">O que é o Centro Acadêmico</h2>
             <Prose>
               <p>
                 O centro acadêmico é a entidade de representação dos estudantes de um curso. É por meio dele que os
@@ -49,13 +49,13 @@ export default async function CamusagPage() {
               </p>
             </Prose>
           </div>
-          <Photo legenda="Fotografia institucional a adicionar" proporcao="aspect-[4/5]" className="rounded-2xl" />
+          <Photo legenda="Fotografia institucional a adicionar" proporcao="aspect-[4/3] lg:aspect-[4/5]" className="rounded-2xl" />
         </div>
       </Section>
 
       <Section>
         <SectionHeading sobretitulo="Finalidade" titulo="Para que existimos" />
-        <div className="grid gap-5 md:grid-cols-3">
+        <div className="grid grid-cols-1 gap-5 md:grid-cols-3">
           <Card>
             <h3 className="text-xl font-medium text-brand-900">Representação estudantil</h3>
             <p className="mt-3 text-sm leading-relaxed text-muted">
@@ -79,21 +79,21 @@ export default async function CamusagPage() {
 
       <Section tom="lavanda">
         <SectionHeading sobretitulo="Princípios e objetivos" titulo="O que orienta a nossa atuação" texto="Texto de referência; os princípios oficiais são os definidos no estatuto do CAMUSAG." />
-        <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-5">
+        <ul className="grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-5">
           {principios.map(({ icone: Icone, titulo, texto }) => (
-            <li key={titulo} className="rounded-xl bg-white p-5">
+            <li key={titulo} className="rounded-xl bg-white p-4 last:col-span-2 sm:p-5 lg:last:col-span-1">
               <Icone className="size-5 text-brand-600" aria-hidden />
-              <h3 className="mt-4 text-lg font-medium text-brand-900">{titulo}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-muted">{texto}</p>
+              <h3 className="mt-3 text-base font-medium text-brand-900 sm:mt-4 sm:text-lg">{titulo}</h3>
+              <p className="mt-1.5 text-[13px] leading-relaxed text-muted sm:mt-2 sm:text-sm">{texto}</p>
             </li>
           ))}
         </ul>
       </Section>
 
       <Section tom="branco">
-        <div className="grid gap-12 lg:grid-cols-2">
+        <div className="grid grid-cols-1 gap-10 lg:grid-cols-2 lg:gap-12">
           <div>
-            <h2 className="mb-5 text-3xl font-medium text-brand-900">Nossa história</h2>
+            <h2 className="mb-4 text-[1.75rem] font-medium leading-tight sm:mb-5 sm:text-3xl text-brand-900">Nossa história</h2>
             <Prose>
               <p>
                 <AValidar>Ano de fundação, contexto de criação e primeiras gestões do CAMUSAG</AValidar> serão descritos
@@ -105,7 +105,7 @@ export default async function CamusagPage() {
             </div>
           </div>
           <div>
-            <h2 className="mb-5 text-3xl font-medium text-brand-900">Estrutura organizacional</h2>
+            <h2 className="mb-4 text-[1.75rem] font-medium leading-tight sm:mb-5 sm:text-3xl text-brand-900">Estrutura organizacional</h2>
             <Prose>
               <p>
                 O Centro Acadêmico é conduzido por uma diretoria eleita pelos estudantes, organizada em cargos com
@@ -125,7 +125,19 @@ export default async function CamusagPage() {
           titulo="Conheça a diretoria"
           texto="O CA é feito por alunos e para alunos. Somos a ponte entre a faculdade e a comunidade acadêmica, criando oportunidades, ouvindo demandas e fazendo tudo acontecer de forma mais coletiva e participativa."
         />
-        <div className="space-y-6">
+        {/* Celular: atalhos para pular direto a cada diretoria */}
+        <nav aria-label="Diretorias" className="rail -mx-5 mb-6 flex gap-2 overflow-x-auto px-5 lg:hidden">
+          {diretoria.map((d) => (
+            <a
+              key={d.id}
+              href={`#${d.id}`}
+              className="flex min-h-11 shrink-0 items-center whitespace-nowrap rounded-full border border-line bg-white px-4 text-sm font-medium text-ink"
+            >
+              {d.nome}
+            </a>
+          ))}
+        </nav>
+        <div className="space-y-5 sm:space-y-6">
           {diretoria.map((d) => (
             <DiretoriaBlock key={d.id} diretoria={d} />
           ))}

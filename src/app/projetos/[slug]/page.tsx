@@ -40,8 +40,8 @@ export default async function ProjetoPage({ params }: Props) {
       </PageHero>
 
       <Section tom="branco">
-        <Photo src={projeto.capa} legenda={`Fotografia de capa – ${projeto.nome}`} proporcao="aspect-[21/9]" className="-mt-28 rounded-2xl shadow-xl sm:-mt-32" prioridade />
-        <div className="mt-14 grid gap-12 lg:grid-cols-[1.6fr_1fr]">
+        <Photo src={projeto.capa} legenda={`Fotografia de capa – ${projeto.nome}`} proporcao="aspect-[16/10] sm:aspect-[21/9]" className="rounded-2xl shadow-xl sm:-mt-32" prioridade />
+        <div className="mt-10 grid grid-cols-1 gap-10 sm:mt-14 lg:grid-cols-[1.6fr_1fr] lg:gap-12">
           <div>
             <h2 className="mb-5 text-2xl font-medium text-brand-900">Sobre a iniciativa</h2>
             <Prose>
@@ -92,7 +92,7 @@ export default async function ProjetoPage({ params }: Props) {
           <h2 className="text-3xl font-medium text-brand-900">Outras iniciativas</h2>
           <TextLink href="/projetos">Ver todas</TextLink>
         </div>
-        <div className="grid gap-6 md:grid-cols-3">
+        <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
           {outros.map((p) => (
             <ProjectCard key={p.slug} projeto={p} />
           ))}

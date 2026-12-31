@@ -26,14 +26,14 @@ export default async function LigaPage({ params }: Props) {
       </PageHero>
 
       <Section tom="branco">
-        <div className="grid gap-12 lg:grid-cols-[1.6fr_1fr]">
+        <div className="grid grid-cols-1 gap-12 lg:grid-cols-[1.6fr_1fr]">
           <div>
             <h2 className="mb-5 text-2xl font-medium text-brand-900">Sobre a liga</h2>
             <Prose>
               <p>{liga.descricao}</p>
             </Prose>
 
-            <div className="mt-12 grid gap-8 sm:grid-cols-2">
+            <div className="mt-12 grid grid-cols-1 gap-8 sm:grid-cols-2">
               <div>
                 <h2 className="mb-4 text-2xl font-medium text-brand-900">Projetos realizados</h2>
                 <ul className="space-y-2 text-ink/85">

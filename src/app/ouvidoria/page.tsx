@@ -23,7 +23,7 @@ export default function OuvidoriaPage() {
         trilha={[{ titulo: "Ouvidoria" }]}
       />
       <Section tom="branco">
-        <div className="grid gap-12 lg:grid-cols-[1.4fr_1fr]">
+        <div className="grid grid-cols-1 gap-12 lg:grid-cols-[1.4fr_1fr]">
           <OuvidoriaForm />
           <aside id="privacidade" className="scroll-mt-28">
             <h2 className="text-2xl font-medium text-brand-900">Privacidade e LGPD</h2>
